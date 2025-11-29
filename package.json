@@ -1,0 +1,24 @@
+{
+  "name": "pulumi-check-resource-coverage",
+  "version": "0.0.0",
+  "private": true,
+  "packageManager": "pnpm@9.0.0",
+  "description": "Pulumi-TypeScript infrastructure monorepo",
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "clean": "turbo run clean"
+  },
+  "keywords": [
+    "monorepo",
+    "pulumi",
+    "typescript",
+    "infrastructure"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "turbo": "^2.6.1"
+  }
+}
