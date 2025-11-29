@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "files": [],
+  "references": [
+    { "path": "./components/s3-bucket" },
+    { "path": "./infrastructure/core" },
+    { "path": "./projects/app" }
+  ]
+}

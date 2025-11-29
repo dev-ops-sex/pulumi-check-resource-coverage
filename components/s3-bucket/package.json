@@ -1,0 +1,10 @@
+{
+  "name": "@pulumi-coverage/s3-bucket",
+  "version": "1.0.0",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc --build",
+    "clean": "tsc --build --clean"
+  }
+}

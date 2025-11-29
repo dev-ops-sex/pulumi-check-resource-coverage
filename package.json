@@ -1,0 +1,25 @@
+{
+  "name": "pulumi-check-resource-coverage",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pulumi resource coverage checker monorepo",
+  "workspaces": [
+    "components/*",
+    "infrastructure/*",
+    "projects/*"
+  ],
+  "scripts": {
+    "build": "tsc --build",
+    "build:clean": "tsc --build --clean",
+    "build:force": "tsc --build --force",
+    "build:watch": "tsc --build --watch",
+    "clean": "rm -rf components/*/dist infrastructure/*/dist projects/*/dist"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "typescript": "^5.3.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
