@@ -1,0 +1,208 @@
+name: Pulumi Coverage Check
+
+on:
+  schedule:
+    # Run daily at 00:00 UTC
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+    inputs:
+      providers:
+        description: 'Providers to check (comma-separated: aws,azure,gcp or all)'
+        required: false
+        default: 'all'
+  push:
+    branches:
+      - main
+    paths:
+      - 'src/**'
+      - '.github/workflows/coverage-check.yml'
+
+env:
+  PYTHON_VERSION: '3.10'
+
+jobs:
+  coverage-analysis:
+    name: Coverage Analysis
+    runs-on: ubuntu-latest
+    
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+    
+    strategy:
+      matrix:
+        provider: [aws, azure, gcp]
+    
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+      
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: 'pip'
+      
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e .
+          pip install pytest pytest-cov
+      
+      - name: Configure AWS credentials
+        if: matrix.provider == 'aws'
+        uses: aws-actions/configure-aws-credentials@v2
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: us-east-1
+      
+      - name: Configure Azure credentials
+        if: matrix.provider == 'azure'
+        uses: azure/login@v1
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
+      
+      - name: Configure GCP credentials
+        if: matrix.provider == 'gcp'
+        uses: google-github-actions/setup-gcloud@v1
+        with:
+          service_account_key: ${{ secrets.GCP_SA_KEY }}
+          project_id: ${{ secrets.GCP_PROJECT_ID }}
+      
+      - name: Run coverage analysis
+        id: coverage
+        run: |
+          mkdir -p reports
+          
+          # Run analysis for specific provider
+          pulumi-coverage analyze \
+            --provider ${{ matrix.provider }} \
+            --output reports \
+            --format html markdown json \
+            --verbose
+          
+          # Extract coverage percentage for PR comment
+          COVERAGE=$(python -c "
+          import json
+          with open('reports/coverage.json') as f:
+              data = json.load(f)
+              providers = data['providers']
+              if '${{ matrix.provider }}' in providers:
+                  print(providers['${{ matrix.provider }}']['coverage_percentage'])
+          ")
+          
+          echo "coverage=$COVERAGE" >> $GITHUB_OUTPUT
+      
+      - name: Upload reports as artifacts
+        uses: actions/upload-artifact@v3
+        with:
+          name: coverage-report-${{ matrix.provider }}
+          path: reports/
+          retention-days: 30
+      
+      - name: Check coverage threshold
+        id: threshold
+        run: |
+          COVERAGE=${{ steps.coverage.outputs.coverage }}
+          THRESHOLD=70
+          
+          if (( $(echo "$COVERAGE < $THRESHOLD" | bc -l) )); then
+            echo "⚠️ Coverage ($COVERAGE%) is below threshold ($THRESHOLD%)"
+            echo "status=warning" >> $GITHUB_OUTPUT
+          else
+            echo "✅ Coverage ($COVERAGE%) meets threshold ($THRESHOLD%)"
+            echo "status=success" >> $GITHUB_OUTPUT
+          fi
+      
+      - name: Create coverage badge
+        run: |
+          COVERAGE=${{ steps.coverage.outputs.coverage }}
+          COLOR="green"
+          if (( $(echo "$COVERAGE < 50" | bc -l) )); then
+            COLOR="red"
+          elif (( $(echo "$COVERAGE < 80" | bc -l) )); then
+            COLOR="yellow"
+          fi
+          
+          # Generate badge JSON
+          cat > reports/${{ matrix.provider }}-badge.json << EOF
+          {
+            "schemaVersion": 1,
+            "label": "${{ matrix.provider }} coverage",
+            "message": "${COVERAGE}%",
+            "color": "$COLOR"
+          }
+          EOF
+      
+      - name: Comment on PR
+        if: github.event_name == 'pull_request'
+        uses: actions/github-script@v6
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          script: |
+            const coverage = '${{ steps.coverage.outputs.coverage }}';
+            const provider = '${{ matrix.provider }}';
+            const status = '${{ steps.threshold.outputs.status }}';
+            const emoji = status === 'success' ? '✅' : '⚠️';
+            
+            const body = `## ${emoji} Coverage Report: ${provider.toUpperCase()}
+            
+            **Coverage:** ${coverage}%
+            **Status:** ${status}
+            
+            📊 [View detailed report](https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }})
+            `;
+            
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: body
+            });
+  
+  generate-combined-report:
+    name: Generate Combined Report
+    runs-on: ubuntu-latest
+    needs: coverage-analysis
+    
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+      
+      - name: Download all artifacts
+        uses: actions/download-artifact@v3
+        with:
+          path: all-reports/
+      
+      - name: Combine reports
+        run: |
+          mkdir -p combined-report
+          
+          # Merge JSON reports
+          python scripts/merge_reports.py \
+            --input all-reports/ \
+            --output combined-report/
+      
+      - name: Deploy to GitHub Pages
+        if: github.ref == 'refs/heads/main'
+        uses: peaceiris/actions-gh-pages@v3
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./combined-report
+          destination_dir: reports
+      
+      - name: Create GitHub Issue on Low Coverage
+        if: needs.coverage-analysis.outputs.status == 'warning'
+        uses: actions/github-script@v6
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          script: |
+            github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: '⚠️ Pulumi Coverage Below Threshold',
+              body: 'The latest coverage analysis shows coverage below the configured threshold. Please review the [latest report](https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}).',
+              labels: ['coverage', 'automated']
+            });
