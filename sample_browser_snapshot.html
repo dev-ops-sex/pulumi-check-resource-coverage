@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GCP Task List - Perplexity Export</title>
+</head>
+<body>
+    <h1>GCP Infrastructure Tasks for Pulumi Coverage Check</h1>
+    
+    <div class="task-container">
+        <article class="task-item" data-task="task-1" data-priority="critical">
+            <h2>Implement Pulumi Resource Coverage Check</h2>
+            <p class="description">
+                Create an automated script to check which GCP resources are currently supported by Pulumi.
+                This will help identify gaps in coverage and prioritize which resources to add support for.
+            </p>
+            <p><strong>Priority:</strong> Critical (P0)</p>
+            <p><strong>Effort:</strong> 8 story points</p>
+            <p><strong>Status:</strong> In Progress</p>
+            <p><strong>Dependencies:</strong> Setup GCP project, Configure API access</p>
+            <p><strong>Implementation Details:</strong></p>
+            <pre><code>
+1. Query GCP API to list all available resource types
+2. Parse Pulumi GCP provider documentation
+3. Compare GCP resources with Pulumi coverage
+4. Generate report with missing resources
+5. Prioritize based on usage metrics
+            </code></pre>
+            <p><strong>Tags:</strong> pulumi, gcp, automation, critical</p>
+        </article>
+        
+        <article class="task-item" data-task="task-2" data-priority="high">
+            <h2>Setup GCP Project Infrastructure</h2>
+            <p class="description">
+                Configure the GCP project with all necessary APIs, IAM permissions, and service accounts
+                required for the resource coverage checker to function properly.
+            </p>
+            <p><strong>Priority:</strong> High</p>
+            <p><strong>Effort:</strong> 5 points</p>
+            <p><strong>Status:</strong> To Do</p>
+            <p><strong>Dependencies:</strong> Budget approval, Project approval</p>
+            <p><strong>Implementation Details:</strong></p>
+            <ul>
+                <li>Create new GCP project</li>
+                <li>Enable Cloud Asset API</li>
+                <li>Enable Resource Manager API</li>
+                <li>Create service account with appropriate permissions</li>
+                <li>Generate and secure API credentials</li>
+            </ul>
+            <p><strong>Tags:</strong> gcp, infrastructure, setup</p>
+        </article>
+        
+        <article class="task-item" data-task="task-3" data-priority="medium">
+            <h2>Develop Resource Comparison Algorithm</h2>
+            <p class="description">
+                Design and implement an algorithm to intelligently compare GCP resource types with
+                Pulumi resource definitions, handling naming variations and resource hierarchies.
+            </p>
+            <p><strong>Priority:</strong> Medium (P2)</p>
+            <p><strong>Effort Points:</strong> 13</p>
+            <p><strong>Status:</strong> To Do</p>
+            <p><strong>Dependencies:</strong> Implement Pulumi Resource Coverage Check</p>
+            <p><strong>Technical Details:</strong></p>
+            <pre>
+- Use fuzzy string matching for resource name comparison
+- Build resource hierarchy tree for both GCP and Pulumi
+- Implement confidence scoring for matches
+- Handle regional vs global resources
+- Account for beta/alpha resource versions
+            </pre>
+            <p><strong>Tags:</strong> algorithm, comparison, core-logic</p>
+        </article>
+        
+        <article class="task-item" data-task="task-4" data-priority="high">
+            <h2>Create Automated Reporting Dashboard</h2>
+            <p class="description">
+                Build a web-based dashboard to visualize resource coverage metrics, trends over time,
+                and highlight critical gaps in Pulumi GCP provider support.
+            </p>
+            <p><strong>Priority:</strong> High</p>
+            <p><strong>Effort:</strong> 8 story points</p>
+            <p><strong>Status:</strong> To Do</p>
+            <p><strong>Depends on:</strong> Implement Pulumi Resource Coverage Check, Develop Resource Comparison Algorithm</p>
+            <p><strong>Implementation Approach:</strong></p>
+            <code>
+Framework: React + TypeScript
+Backend: Python FastAPI
+Database: PostgreSQL for historical data
+Visualization: D3.js or Recharts
+Deployment: Cloud Run with Cloud SQL
+            </code>
+            <p><strong>Tags:</strong> dashboard, visualization, reporting, web-app</p>
+        </article>
+        
+        <article class="task-item" data-task="task-5" data-priority="low">
+            <h2>Document API Usage and Best Practices</h2>
+            <p class="description">
+                Create comprehensive documentation covering how to use the coverage check tool,
+                interpret results, and contribute new resource mappings.
+            </p>
+            <p><strong>Priority:</strong> Low (P3)</p>
+            <p><strong>Effort:</strong> 3 points</p>
+            <p><strong>Status:</strong> To Do</p>
+            <p><strong>Requirements:</strong> Create Automated Reporting Dashboard</p>
+            <p><strong>Implementation:</strong></p>
+            <ul>
+                <li>Create README with quickstart guide</li>
+                <li>Document API endpoints</li>
+                <li>Add code examples</li>
+                <li>Create troubleshooting guide</li>
+                <li>Set up automated API docs generation</li>
+            </ul>
+            <p><strong>Tags:</strong> documentation, onboarding</p>
+        </article>
+        
+        <article class="task-item" data-task="task-6" data-priority="critical">
+            <h2>Implement CI/CD Pipeline</h2>
+            <p class="description">
+                Set up continuous integration and deployment pipeline to automatically run coverage
+                checks, tests, and deploy updates to the dashboard.
+            </p>
+            <p><strong>Priority:</strong> CRITICAL</p>
+            <p><strong>Story Points:</strong> 5</p>
+            <p><strong>Status:</strong> Blocked</p>
+            <p><strong>Blocked by:</strong> Setup GCP Project Infrastructure</p>
+            <p><strong>Technical Implementation:</strong></p>
+            <pre>
+Pipeline stages:
+1. Lint and type checking
+2. Unit tests
+3. Integration tests with GCP sandbox
+4. Build Docker images
+5. Deploy to staging
+6. Run smoke tests
+7. Deploy to production
+8. Schedule daily coverage checks
+            </pre>
+            <p><strong>Tags:</strong> cicd, automation, devops, github-actions</p>
+        </article>
+    </div>
+</body>
+</html>
