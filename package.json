@@ -1,0 +1,23 @@
+{
+  "name": "pulumi-components-monorepo",
+  "version": "1.0.0",
+  "description": "Reusable Pulumi component resources library",
+  "private": true,
+  "workspaces": [
+    "components/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces",
+    "test": "npm test --workspaces",
+    "type-check": "npm run type-check --workspaces",
+    "clean": "npm run clean --workspaces"
+  },
+  "keywords": [
+    "pulumi",
+    "infrastructure",
+    "components",
+    "aws"
+  ],
+  "author": "",
+  "license": "MIT"
+}
