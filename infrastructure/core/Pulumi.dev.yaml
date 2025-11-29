@@ -1,0 +1,6 @@
+config:
+  aws:region: us-east-1
+  core-infrastructure:environment: dev
+  core-infrastructure:vpcCidr: 10.0.0.0/16
+  core-infrastructure:enableNatGateway: "false"
+  core-infrastructure:availabilityZones: "2"

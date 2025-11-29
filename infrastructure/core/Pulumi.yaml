@@ -1,0 +1,6 @@
+name: core-infrastructure
+runtime:
+  name: typescript
+  options:
+    typescript: true
+description: Core infrastructure resources (VPC, networking, etc.)
