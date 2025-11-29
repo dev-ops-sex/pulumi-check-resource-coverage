@@ -1,0 +1,29 @@
+{
+  "project": "pulumi-check-resource-coverage",
+  "issue_id": "STE-15",
+  "dependencies": [
+    {
+      "task": 4,
+      "depends_on": [1, 2],
+      "description": "Task 4 requires completion of tasks 1 and 2"
+    },
+    {
+      "task": 5,
+      "depends_on": [2, 4],
+      "description": "Task 5 requires completion of tasks 2 and 4"
+    },
+    {
+      "task": 6,
+      "depends_on": [4, 5],
+      "description": "Task 6 requires completion of tasks 4 and 5"
+    },
+    {
+      "task": 7,
+      "depends_on": [3, 4],
+      "description": "Task 7 requires completion of tasks 3 and 4"
+    }
+  ],
+  "source": "Perplexity analysis",
+  "created": "2025-11-29",
+  "status": "documented_pending_mcp_configuration"
+}
