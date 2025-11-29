@@ -1,0 +1,66 @@
+{
+  "source": "Perplexity GCP Tasks Export",
+  "exported_at": "2025-11-29T10:30:00Z",
+  "tasks": [
+    {
+      "title": "Implement Pulumi Resource Coverage Check",
+      "description": "Create an automated script to check which GCP resources are currently supported by Pulumi. This will help identify gaps in coverage and prioritize which resources to add support for.",
+      "priority": "critical",
+      "effort_points": 8,
+      "status": "in_progress",
+      "dependencies": ["Setup GCP project", "Configure API access"],
+      "implementation_details": "1. Query GCP API to list all available resource types\n2. Parse Pulumi GCP provider documentation\n3. Compare GCP resources with Pulumi coverage\n4. Generate report with missing resources\n5. Prioritize based on usage metrics",
+      "tags": ["pulumi", "gcp", "automation", "critical"]
+    },
+    {
+      "title": "Setup GCP Project Infrastructure",
+      "description": "Configure the GCP project with all necessary APIs, IAM permissions, and service accounts required for the resource coverage checker to function properly.",
+      "priority": "high",
+      "effort_points": 5,
+      "status": "todo",
+      "dependencies": ["Budget approval", "Project approval"],
+      "implementation_details": "- Create new GCP project\n- Enable Cloud Asset API\n- Enable Resource Manager API\n- Create service account with appropriate permissions\n- Generate and secure API credentials",
+      "tags": ["gcp", "infrastructure", "setup"]
+    },
+    {
+      "title": "Develop Resource Comparison Algorithm",
+      "description": "Design and implement an algorithm to intelligently compare GCP resource types with Pulumi resource definitions, handling naming variations and resource hierarchies.",
+      "priority": "medium",
+      "effort_points": 13,
+      "status": "todo",
+      "dependencies": ["Implement Pulumi Resource Coverage Check"],
+      "implementation_details": "- Use fuzzy string matching for resource name comparison\n- Build resource hierarchy tree for both GCP and Pulumi\n- Implement confidence scoring for matches\n- Handle regional vs global resources\n- Account for beta/alpha resource versions",
+      "tags": ["algorithm", "comparison", "core-logic"]
+    },
+    {
+      "title": "Create Automated Reporting Dashboard",
+      "description": "Build a web-based dashboard to visualize resource coverage metrics, trends over time, and highlight critical gaps in Pulumi GCP provider support.",
+      "priority": "high",
+      "effort_points": 8,
+      "status": "todo",
+      "dependencies": ["Implement Pulumi Resource Coverage Check", "Develop Resource Comparison Algorithm"],
+      "implementation_details": "Framework: React + TypeScript\nBackend: Python FastAPI\nDatabase: PostgreSQL for historical data\nVisualization: D3.js or Recharts\nDeployment: Cloud Run with Cloud SQL",
+      "tags": ["dashboard", "visualization", "reporting", "web-app"]
+    },
+    {
+      "title": "Document API Usage and Best Practices",
+      "description": "Create comprehensive documentation covering how to use the coverage check tool, interpret results, and contribute new resource mappings.",
+      "priority": "low",
+      "effort_points": 3,
+      "status": "todo",
+      "dependencies": ["Create Automated Reporting Dashboard"],
+      "implementation_details": "- Create README with quickstart guide\n- Document API endpoints\n- Add code examples\n- Create troubleshooting guide\n- Set up automated API docs generation",
+      "tags": ["documentation", "onboarding"]
+    },
+    {
+      "title": "Implement CI/CD Pipeline",
+      "description": "Set up continuous integration and deployment pipeline to automatically run coverage checks, tests, and deploy updates to the dashboard.",
+      "priority": "critical",
+      "effort_points": 5,
+      "status": "blocked",
+      "dependencies": ["Setup GCP Project Infrastructure"],
+      "implementation_details": "Pipeline stages:\n1. Lint and type checking\n2. Unit tests\n3. Integration tests with GCP sandbox\n4. Build Docker images\n5. Deploy to staging\n6. Run smoke tests\n7. Deploy to production\n8. Schedule daily coverage checks",
+      "tags": ["cicd", "automation", "devops", "github-actions"]
+    }
+  ]
+}
